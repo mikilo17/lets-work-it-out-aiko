@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6efff">
+<title>Our Little Archive</title>
+<style>
+:root{
+  --lav:#d9c5f4;--purple:#7756a8;--deep:#4c376c;--cream:#fffdf7;
+  --yellow:#fff0b8;--ink:#40354c;--muted:#81768d;--line:#eadff5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(145deg,#fbf8ff 0%,#f4edff 48%,#fff9e8 100%);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,a{font:inherit}
+.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:13px clamp(16px,5vw,70px);background:#fffdf0dc;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font:12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.hero{min-height:78vh;display:grid;place-items:center;text-align:center;padding:75px 22px 90px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✧";position:absolute;color:#c5a9e7;font-size:90px;opacity:.45}.hero:before{top:14%;left:10%}.hero:after{right:10%;bottom:13%;font-size:65px;color:#e8ca72}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--purple)}
+h1{font-size:clamp(42px,8vw,84px);line-height:1.02;font-weight:normal;color:var(--deep);margin:18px 0}
+.hero p{max-width:520px;margin:0 auto 28px;color:var(--muted);font-size:18px;line-height:1.7}
+.primary,.soft-btn{border:0;border-radius:999px;padding:13px 22px;background:var(--purple);color:white;cursor:pointer;box-shadow:0 8px 24px #7756a82a}
+.soft-btn{background:#fff;color:var(--deep);border:1px solid var(--line);box-shadow:none}
+main{max-width:1100px;margin:auto;padding:0 22px}
+section{padding:70px 0;scroll-margin-top:70px}
+.section-head{text-align:center;margin-bottom:32px}.section-head h2{font-size:clamp(30px,5vw,46px);font-weight:normal;color:var(--deep);margin:9px 0}.section-head p{color:var(--muted);font-size:16px}
+.note{max-width:680px;margin:0 auto;background:#fffefa;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 16px 50px #62448a0b;line-height:1.8;font-size:17px}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.memory-card{background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 10px 30px #62448a0b;transition:transform .25s,box-shadow .25s;cursor:zoom-in;overflow:hidden}
+.memory-card:hover,.memory-card:focus{transform:translateY(-6px) scale(1.015);box-shadow:0 18px 38px #62448a20;outline:2px solid #c9afe9;outline-offset:2px}
+.memory-card img{width:100%;height:260px;object-fit:cover;border-radius:12px;display:block;transition:filter .25s}
+.memory-card:hover img{filter:saturate(1.08)}
+.memory-card figcaption{padding:12px 4px 4px;font-size:14px;color:var(--muted);text-align:center}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.memory-card:nth-child(3n+2){transform:translateY(18px)}.memory-card:nth-child(3n+2):hover{transform:translateY(10px) scale(1.015)}
+.message-tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.letter{white-space:pre-wrap;min-height:180px;outline:none}
+.letter[contenteditable="true"]{border:1px dashed #b89bdc;border-radius:12px;padding:15px;background:#fff}
+.hint{text-align:center;color:var(--muted);font:12px Arial,sans-serif}
+.music-panel{max-width:600px;margin:auto;text-align:center;padding:28px;border-radius:22px;background:linear-gradient(135deg,#fffefa,#f0e5ff);border:1px solid var(--line)}
+audio{width:100%;margin-top:16px}
+footer{text-align:center;padding:55px 20px 70px;color:var(--muted);font-size:14px}
+.modal{position:fixed;inset:0;background:#21172bdc;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}.modal img{max-width:min(92vw,1000px);max-height:86vh;object-fit:contain;border-radius:14px;box-shadow:0 20px 80px #0008}
+.close{position:absolute;right:22px;top:18px;border:1px solid #ffffff70;background:#ffffff20;color:white;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
+@media(max-width:700px){nav{gap:11px}nav a{font-size:10px}.gallery{grid-template-columns:repeat(2,1fr);gap:11px}.memory-card img{height:210px}.timeline{grid-template-columns:1fr}.memory-card:nth-child(3n+2){transform:none}.hero{min-height:70vh}}
+@media(max-width:430px){.gallery{grid-template-columns:1fr 1fr}.memory-card img{height:190px}.memory-card{padding:8px}.memory-card figcaption{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">a little archive of <b>US</b> ✧</div>
+  <nav><a href="#story">Our story</a><a href="#memories">Memories</a><a href="#letter">A note</a><a href="#song">Music</a></nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">A collection of <b>US(MICAIKOOO)</b></div>
+    <h1>Our Little<br>Archive</h1>
+    <h3><b> PLEASE STILL GIVE US A CHANCE</b></h3>
+    <p>A small place for some memories, the moments that made us smile,the moments we we overcame out ups and downs.</p>
+    <a class="primary" href="#story" style="text-decoration:none;display:inline-block">Take a look ✧</a>
+  </div>
+</section>
+
+<main>
+<section id="story">
+  <div class="section-head"><div class="eyebrow">Chapter one</div><h2>Where it all began</h2><p>From school days to all the little adventures in between.</p></div>
+  <div class="note">Some memories are loud, some are quiet, and some are just ordinary days that became special because of the people in them. These pictures are little reminders of the time we've shared. I hope looking through them brings back a few good moments for you, too.</div>
+</section>
+
+<section id="memories">
+  <div class="section-head"><div class="eyebrow">Saved moments</div><h2>A gallery of us</h2><p>Tap or hover over a picture to bring it into focus.</p></div>
+  <div class="gallery">
+    <figure class="memory-card" tabindex="0"><img src="images/01-school-celebration.webp" alt="A school celebration memory"><figcaption>i rememberthis cultural day ehn</figcaption></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/02-close-up-memory.webp" alt="A close-up shared memory"><figcaption>Spending time togrther extension time</figcaption></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/03-black-and-white-memory.webp" alt="A black and white shared memory"><figcaption>Me always coming over to your house</figcaption></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/04-school-selfie.png" alt="A school selfie together"><figcaption>When was this sef see our lips omo</figcaption></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/05-car-memory.webp" alt="A shared car memory"><figcaption>All those exam days that i used to rage bait</figcaption></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/06-black-and-white-kiss.webp" alt="A black and white photo together"><figcaption>You were just sleeping this day, i proposed to you tis day oh</figcaption></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/07-food-date.webp" alt="A food date memory"><figcaption>This picture is just so Aesthetic frr</figcaption></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/08-ice-cream-date.webp" alt="An ice cream date"><figcaption>I really wish tis day was longer</figcaption></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/09-video-call-memory.webp" alt="A video call memory"><figcaption>I wish we had this day to ourseleves alon and it wasnt so glommy but it was cute oh</figcaption></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/10-snapchat-memory.webp" alt="A Snapchat memory"><figcaption>I have lots of ss like this oh with funny faces iswr</figcaption></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/11-portrait-memory.webp" alt="A portrait memory"><figcaption>My child and baby</figcaptin></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/12-hello-kitty-memory.webp" alt="A playful memory"><figcaption>This looks like youre planning to beat me iswr</figcaption></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/13-video-call-memory-2.webp" alt="Another video call memory"><figcaption>I have 12 screenshots from this call as you were dancing in the kitchen</figcaption></figure>
+    <figure class="memory-card" tabindex="0"><img src="images/real.jpg" alt="A playful memory"><figcaption><b>MINE. MY WIFE</b></figcaption></figure>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="section-head"><div class="eyebrow">A few words</div><h2>A note for you</h2><p><b> Take your time reading, Please Aikooo.</b></p></div>
+  <article class="note letter" id="letterText">
+Hey, Aikooo.
+I want to start this message in a way I honestly don’t know how to. I don’t even know the right words to begin with, but I hope you’ll be able to understand the general idea of everything I’m trying to say.
+I understand why what’s happening right now is happening. Remember when you posted something about relationships ending in the second year, and how things like reassurance, miscommunication, and certain unresolved issues can contribute to that? I remember thinking about it, and honestly, I feel like we’re experiencing something similar right now.
+I know these past few days, or rather, this past week or two, haven’t been easy. Things have been heavy, and I understand that what makes everything even harder is our past and everything that happened before now. I know the past doesn’t just disappear because someone says they’ve changed. But I’ve tried to reassure you that those things will never happen again. I’ve worked on myself, and I know I’ve changed. I also believe you’ve noticed that change. I genuinely don’t want us to keep revisiting the same mistakes.
+But I don’t want you to walk away from us like this.
+I want us to sit down and properly explain everything to each other. Remember how we’ve said countless times that we’ll communicate and explain ourselves, but somehow, in the middle of everything, we get carried away by emotions, misunderstandings, and arguments, and we never really get to understand each other?
+I’d really appreciate it if we could sit down, have an honest conversation, and establish proper boundaries. Boundaries that we both agree on, boundaries that we both believe should exist between us and even in our interactions with other people. I want us to understand what we expect from each other and actually respect those expectations. I believe that if we agree on something together, we should both make an effort to follow through with it.
+I know you might have your reservations, and I know you might feel like we’ve had this conversation before, but please, hear me out.
+I don’t know if you fully understand how much I love you. I believe you should know by now, but I love you so much. More than I can properly put into words. I’ve shown you countless times, and I’m still trying to show you even now. I genuinely want to do everything within my ability to make this relationship work.
+When I brought all these things up, my intention was for us to talk. I wanted us to see each other, sit down, and address everything properly. But somehow, it became one thing after another. Disrespect, misunderstandings, arguments, and so many other things kept getting in the way.
+And I wish we could put all of that aside for a moment and actually talk.
+I want us to come up with a solution that works for both of us. Not something one person imposes on the other, but something we both understand, accept, and are willing to work towards.
+Aikooo, our story didn’t start yesterday. Our story started back in SS1. We were best friends before anything else, and I swear, one of my greatest fears has always been losing you. You know that. Ini knows that. Fikumi knows that. David knows that. I’ve never hidden how much you mean to me or how much I want you in my life.
+And I still don’t want to lose you.
+I really, genuinely don’t.
+I want us to work things out. I want us to have the opportunity to understand each other better, correct the things we’ve been doing wrong, and build something healthier than what we’ve had before.
+Please, let’s talk. Let’s reason everything out. Let’s come up with a compromise. Let’s learn to love each other better.
+My love, we were doing this before. We were making things work. We were happy, we were loving each other, and we were building something together. What makes it impossible for us to continue trying now? I know there are misunderstandings between us, and I know there are things we need to address, but I genuinely believe we can work through them if we’re both willing to.
+I keep thinking about how our story started in SS1. Nobody believed we’d last this long, but look at us now two years and three months,yes we had our ups and downs but we love each other.
+We’ve come such a long way.
+We’ve shared so many experiences, created so many memories, and been through so much together. I really, really want us to have the chance to plan a future together. I want us to experience more things, create more memories, and look back one day knowing that we didn’t give up on something that meant so much to both of us without first trying to understand each other.
+I know you might say no. I know you might feel differently, and I don’t want to dismiss how you feel. But please, can we just have one proper conversation? Can we sit down and talk about everything without allowing our emotions to take over?
+Please, Aikooo, Please My Aisosa,Please My Angel, Please baby.
+You know how much I love you. You know how much I don’t want to lose you. You know how much this relationship means to me.
+Look at all these pictures. Look at all these moments when we were genuinely happy. Look at everything we’ve experienced together. I know pictures don’t tell the entire story, and I know there were difficult moments behind some of them, but they remind me that we’ve had something beautiful.
+Why can’t we at least try to understand each other again? Why can’t we work towards removing the resentment, the misunderstandings, and all the things that have gradually come between us?
+I know it won’t be easy. I know it might take time. It was difficult for me too, and I’m speaking from experience because I’ve had to make my own efforts and work through things myself.
+But I don’t want us to approach this with hatred or resentment. I want us to approach it with open minds and willing hearts. I want us to be able to communicate without constantly feeling like we’re against each other.
+I genuinely want us to be happy with each other again.
+I want us to be able to talk about things, understand each other’s perspectives, respect each other’s boundaries, reassure each other, and make each other feel secure.
+I want us to stop allowing misunderstandings to become bigger than the love and understanding we should have for each other.
+And most importantly, I want you to know that when I say I want to try, I truly mean it. I’m not saying it just because I’m scared of losing you or because I don’t want this relationship to end. I’m saying it because I still believe there’s something worth working towards here.
+I want to try, and I hope you can find it in your heart to want to try too.
+I know it’s tough. I know everything isn’t suddenly going to become perfect because we decide to have a conversation. But I believe we can make progress if we’re both willing to put in the effort, if we aare both willing to follow alll 5 p and uphold them properly and I am ready to do that aiko i really am my angel.
+Please, let’s talk about everything properly. Let’s understand each other. Let’s find a compromise that makes both of us happy.
+I love you, Aikooo. I really do.
+And despite everything that’s happened, I still believe our story deserves a chance to become something even better than what it was before. Please aikoo give us a chance.
+
+  </article>
+</section>
+
+<section id="song">
+  <div class="section-head"><div class="eyebrow">A soundtrack</div><h2>One song for the us please</h2><p>Listen to this as you read the messge please.</p></div>
+  <div class="music-panel">
+    <div style="font-size:30px;color:var(--purple)">♫</div>
+    <p style="margin:8px 0;color:var(--deep)">A song you chose</p>
+    <p style="font:13px Arial,sans-serif;color:var(--muted)"><b>I LOVE YOU VERY VERY MUCH</b>
+    <audio controls preload="none"><source src="C:\Users\Test\Documents\aiku_memory_site\music\SIENNA SPIRO - Pure (Visualizer) [jaCxgxTScjc].mp3" type="audio/mpeg">Your browser does not support audio playback.</audio>
+  </div>
+</section>
+</main>
+<footer>Made with care · A small archive of everything we have seen and been through, just to show that i love you and dont want you to give up please ✧</footer>
+
+<div class="modal" id="photoModal" aria-label="Expanded photo" role="dialog" aria-modal="true">
+  <button class="close" id="closeModal" aria-label="Close photo">×</button><img id="modalImage" alt="">
+</div>
+<script>
+const letter = document.getElementById('letterText');
+const originalMessage = letter.innerText;
+document.getElementById('editBtn').addEventListener('click', () => {
+  letter.contentEditable = letter.contentEditable !== 'true';
+  document.getElementById('editBtn').textContent = letter.contentEditable === 'true' ? 'Finish editing' : 'Edit message';
+  if (letter.contentEditable === 'true') letter.focus();
+});
+document.getElementById('saveBtn').addEventListener('click', () => {
+  localStorage.setItem('ourArchiveMessage', letter.innerText);
+  letter.contentEditable = 'false';
+  document.getElementById('editBtn').textContent = 'Edit message';
+  alert('Your message is saved in this browser. Keep a copy of the edited text too.');
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('Reset the message to the original starter text?')) {
+    letter.innerText = originalMessage;
+    localStorage.removeItem('ourArchiveMessage');
+    letter.contentEditable = 'false';
+    document.getElementById('editBtn').textContent = 'Edit message';
+  }
+});
+const saved = localStorage.getItem('ourArchiveMessage');
+if (saved) letter.innerText = saved;
+
+const modal = document.getElementById('photoModal');
+const modalImage = document.getElementById('modalImage');
+document.querySelectorAll('.memory-card img').forEach(img => {
+  const open = () => { modalImage.src = img.src; modalImage.alt = img.alt; modal.classList.add('open'); };
+  img.addEventListener('click', open);
+  img.parentElement.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }});
+});
+function closePhoto(){modal.classList.remove('open');modalImage.src='';}
+document.getElementById('closeModal').addEventListener('click', closePhoto);
+modal.addEventListener('click', e => { if (e.target === modal) closePhoto(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePhoto(); });
+</script>
+</body>
+</html>
